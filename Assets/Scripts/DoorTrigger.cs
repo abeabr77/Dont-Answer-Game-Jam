@@ -4,6 +4,9 @@ public class DoorTrigger : MonoBehaviour
 {
     public Door door;
     public bool reverseRotation;
+    public bool isExitDoor;
+    public bool hasCorrectKey;
+    
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -19,14 +22,12 @@ public class DoorTrigger : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Debug.Log("hit");
         door.inRange = true;
         door.SetCurrentTrigger(this);
     }
 
     private void OnTriggerExit(Collider other)
     {
-        Debug.Log("out");
         door.inRange = false;
         door.SetCurrentTrigger(null);
     }

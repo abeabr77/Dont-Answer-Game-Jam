@@ -15,6 +15,9 @@ public class Door : MonoBehaviour
     private Quaternion _openRotation;
     private Coroutine _currentCoroutine;
     private DoorTrigger currentTrigger;
+
+    [SerializeField] private ObjectiveManager manager;
+    [SerializeField] private AudioSource Audio;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,6 +28,15 @@ public class Door : MonoBehaviour
     void Update()
     {
         if (Input.GetKeyDown(KeyCode.E) && inRange && !isAnimating) {
+            if (currentTrigger.isExitDoor)
+            {
+                Debug.Log("gg");
+                manager.CheckIfCorrectKey();
+                openAngle = 0;
+            } else
+            {
+                openAngle = 90f;
+            }
             if (_currentCoroutine != null)
             {
                 StopCoroutine(_currentCoroutine);
@@ -68,5 +80,10 @@ public class Door : MonoBehaviour
 
         isAnimating = false;
         transform.rotation = targetRotation;
+    }
+
+    public void PlayLockedSound()
+    {
+        Audio.Play();
     }
 }
